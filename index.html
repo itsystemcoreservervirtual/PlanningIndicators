@@ -37,23 +37,23 @@
             color: var(--text-ivory);
             display: flex;
             flex-direction: row;
-            height: 100vh;
+            height: 100dvh;
             width: 100vw;
             overflow: hidden;
         }
 
-        /* Rail vertical de lujo */
+        /* Rail vertical de lujo (Escritorio) */
         aside {
             width: var(--rail-collapsed);
             min-width: var(--rail-collapsed);
-            height: 100vh;
+            height: 100dvh;
             background: linear-gradient(180deg, #0d1d3b 0%, var(--navy-mid) 45%, var(--navy-deep) 100%);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: 12px 9px;
             position: relative;
-            z-index: 30;
+            z-index: 40;
             transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
             box-shadow: 6px 0 26px rgba(0, 0, 0, 0.6);
         }
@@ -158,7 +158,7 @@
             color: var(--text-muted);
         }
 
-        /* Navegación vertical con scroll limpio si hay muchas páginas */
+        /* Navegación vertical */
         nav {
             display: flex;
             flex-direction: column;
@@ -182,8 +182,8 @@
         nav button {
             position: relative;
             width: 100%;
-            min-height: 42px;
-            height: 42px;
+            min-height: 44px;
+            height: 44px;
             background: transparent;
             color: var(--text-muted);
             border: 1px solid transparent;
@@ -191,7 +191,7 @@
             padding: 0 11px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -203,9 +203,9 @@
         }
 
         nav button svg {
-            min-width: 16px;
-            width: 16px;
-            height: 16px;
+            min-width: 17px;
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
         }
 
@@ -247,7 +247,7 @@
             background: #060d1c;
         }
 
-        /* Botón inferior para fijar/desfijar */
+        /* Botón inferior para fijar/desfijar (Escritorio) */
         .rail-footer {
             padding-top: 10px;
             border-top: 1px solid rgba(212, 175, 55, 0.16);
@@ -256,13 +256,13 @@
 
         .pin-btn {
             width: 100%;
-            height: 34px;
+            height: 36px;
             background: rgba(7, 16, 33, 0.7);
             border: 1px solid var(--border-gold-subtle);
             border-radius: 8px;
             color: var(--gold-bright);
             font-family: inherit;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -295,7 +295,7 @@
         /* Contenedor de vistas */
         .content-container {
             flex: 1;
-            height: 100vh;
+            height: 100dvh;
             position: relative;
             background: var(--navy-deep);
         }
@@ -354,82 +354,180 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Elementos exclusivos de móvil (ocultos en escritorio) */
+        .mobile-fab,
+        .mobile-backdrop,
+        .mobile-close-btn {
+            display: none;
+        }
+
         /* Móviles */
         @media (max-width: 680px) {
             body {
-                flex-direction: column;
+                display: block;
             }
-            aside {
-                width: 100% !important;
-                min-width: 100% !important;
-                height: 56px;
-                flex-direction: row;
+
+            .content-container {
+                width: 100vw;
+                height: 100dvh;
+            }
+
+            /* Botón flotante abajo a la derecha */
+            .mobile-fab {
+                display: flex;
                 align-items: center;
-                padding: 6px 10px;
-                order: 2;
-                box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+                justify-content: center;
+                position: fixed;
+                right: 16px;
+                bottom: 18px;
+                width: 54px;
+                height: 54px;
+                border-radius: 16px;
+                background: linear-gradient(145deg, #0d1d3b 0%, #040914 100%);
+                border: 1.5px solid var(--gold-main);
+                color: var(--gold-bright);
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 16px rgba(212, 175, 55, 0.35);
+                z-index: 60;
+                cursor: pointer;
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
             }
+
+            .mobile-fab:active {
+                transform: scale(0.93);
+            }
+
+            /* Fondo oscuro al abrir el menú central */
+            .mobile-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(2, 6, 15, 0.72);
+                backdrop-filter: blur(4px);
+                z-index: 70;
+            }
+
+            .mobile-backdrop.open {
+                display: block;
+                animation: fadeBackdrop 0.2s ease-out;
+            }
+
+            @keyframes fadeBackdrop {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            /* Menú flotante centrado en pantalla */
+            aside {
+                display: none;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.94);
+                width: min(86vw, 310px) !important;
+                min-width: 0 !important;
+                height: auto;
+                max-height: 75dvh;
+                border-radius: 18px;
+                border: 1.5px solid rgba(212, 175, 55, 0.5);
+                padding: 16px 14px;
+                z-index: 80;
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 55, 0.22);
+                opacity: 0;
+                transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
             aside::after {
-                top: 0;
-                bottom: auto;
-                left: 0;
-                right: 0;
-                width: auto;
-                height: 1.5px;
-            }
-            .rail-top {
-                flex-direction: row;
-                width: 100%;
-            }
-            .brand, .rail-footer {
                 display: none;
             }
-            nav {
-                flex-direction: row;
-                margin-top: 0;
-                gap: 6px;
-                overflow-x: auto;
-                overflow-y: hidden;
+
+            aside.mobile-open {
+                display: flex;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
             }
-            nav button {
-                width: auto;
+
+            .brand {
+                padding: 2px 4px 14px;
+                justify-content: space-between;
+            }
+
+            .brand-left {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+            }
+
+            .brand-meta {
+                opacity: 1;
+                transform: none;
+            }
+
+            .mobile-close-btn {
+                display: inline-flex;
+                align-items: center;
                 justify-content: center;
-                height: 42px;
-                padding: 0 12px;
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                border: 1px solid var(--border-gold-subtle);
+                background: rgba(255, 255, 255, 0.04);
+                color: var(--gold-bright);
+                cursor: pointer;
+                flex-shrink: 0;
             }
+
+            .rail-footer {
+                display: none;
+            }
+
+            nav {
+                margin-top: 12px;
+                gap: 8px;
+                flex: initial;
+            }
+
+            nav button {
+                min-height: 48px;
+                height: 48px;
+                padding: 0 14px;
+                font-size: 13.5px;
+            }
+
             nav button .label {
                 opacity: 1;
-                font-size: 11px;
-            }
-            nav button.active::before {
-                display: none;
-            }
-            .content-container {
-                height: calc(100vh - 56px);
-                order: 1;
             }
         }
     </style>
 </head>
 <body>
 
-    <aside id="sidebar">
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMobileMenu()"></div>
+
+    <aside id="sidebar" aria-label="Menú de navegación">
         <div class="rail-top">
             <div class="brand">
-                <div class="brand-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#060d1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="12" rx="2"></rect>
-                        <line x1="2" y1="20" x2="22" y2="20"></line>
-                        <path d="M8.5 4.5a5 5 0 0 1 7 0"></path>
-                    </svg>
-                </div>
-                <div class="brand-meta">
-                    <div class="brand-title">
-                        <h1>Trabajo</h1>
-                        <span class="live-dot" title="Activo"></span>
+                <div class="brand-left">
+                    <div class="brand-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#060d1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                            <line x1="2" y1="20" x2="22" y2="20"></line>
+                            <path d="M8.5 4.5a5 5 0 0 1 7 0"></path>
+                        </svg>
                     </div>
-                    <span class="brand-sub">Remoto</span>
+                    <div class="brand-meta">
+                        <div class="brand-title">
+                            <h1>Trabajo</h1>
+                            <span class="live-dot" title="Activo"></span>
+                        </div>
+                        <span class="brand-sub">Remoto</span>
+                    </div>
                 </div>
+                <button class="mobile-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Cerrar menú">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
 
             <nav id="menuNav"></nav>
@@ -452,6 +550,14 @@
         </div>
     </div>
 
+    <button class="mobile-fab" id="mobileFab" type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
     <script>
         const iconos = {
             usuarios: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
@@ -467,10 +573,6 @@
         const paginas = [
             { id: 'pagina2', nombre: 'Normas', url: 'https://normas-del-chat-remoto.pages.dev/', icono: 'documento' },
             { id: 'pagina1', nombre: 'Supervisores En Piso', url: 'https://supervisoresenpisoplanning.pages.dev/', icono: 'usuarios' }
-         // Ejemplos para cuando agregues más:
-            // { id: 'pagina3', nombre: 'Reportes', url: 'https://tu-link.pages.dev/', icono: 'barras' },
-            // { id: 'pagina4', nombre: 'Planning', url: 'https://tu-link.pages.dev/', icono: 'calendario' },
-            // { id: 'pagina5', nombre: 'Documentos', url: 'https://tu-link.pages.dev/', icono: 'documento' }
         ];
 
         function construirPortal() {
@@ -500,6 +602,7 @@
 
             document.getElementById(idPagina).classList.add('active');
             boton.classList.add('active');
+            closeMobileMenu();
         }
 
         function actualizarEstadoPin() {
@@ -515,6 +618,25 @@
         function togglePin() {
             document.getElementById('sidebar').classList.toggle('pinned');
             actualizarEstadoPin();
+        }
+
+        function openMobileMenu() {
+            document.getElementById('sidebar').classList.add('mobile-open');
+            document.getElementById('mobileBackdrop').classList.add('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('sidebar').classList.remove('mobile-open');
+            document.getElementById('mobileBackdrop').classList.remove('open');
+        }
+
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('mobile-open')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
         }
 
         construirPortal();
