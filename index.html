@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRT | Panel Ejecutivo</title>
+    <title>TRT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -73,6 +73,13 @@
             min-width: var(--rail-expanded);
         }
 
+        .rail-top {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            flex: 1;
+        }
+
         /* Marca */
         .brand {
             display: flex;
@@ -81,6 +88,7 @@
             padding: 4px 5px 14px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.18);
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .brand-icon {
@@ -148,18 +156,31 @@
             color: var(--text-muted);
         }
 
-        /* Navegación vertical */
+        /* Navegación vertical con scroll limpio si hay muchas páginas */
         nav {
             display: flex;
             flex-direction: column;
             gap: 6px;
             margin-top: 12px;
             flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 2px;
+        }
+
+        nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        nav::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.28);
+            border-radius: 999px;
         }
 
         nav button {
             position: relative;
             width: 100%;
+            min-height: 42px;
             height: 42px;
             background: transparent;
             color: var(--text-muted);
@@ -176,10 +197,13 @@
             overflow: hidden;
             transition: all 0.2s ease;
             text-align: left;
+            flex-shrink: 0;
         }
 
         nav button svg {
             min-width: 16px;
+            width: 16px;
+            height: 16px;
             flex-shrink: 0;
         }
 
@@ -225,6 +249,7 @@
         .rail-footer {
             padding-top: 10px;
             border-top: 1px solid rgba(212, 175, 55, 0.16);
+            flex-shrink: 0;
         }
 
         .pin-btn {
@@ -265,7 +290,7 @@
             transform: rotate(180deg);
         }
 
-        /* Contenedor de vistas a pantalla completa vertical */
+        /* Contenedor de vistas */
         .content-container {
             flex: 1;
             height: 100vh;
@@ -327,7 +352,7 @@
             to { transform: rotate(360deg); }
         }
 
-        /* En móviles vuelve a dock inferior para no aplastar el iframe */
+        /* Móviles */
         @media (max-width: 680px) {
             body {
                 flex-direction: column;
@@ -350,6 +375,10 @@
                 width: auto;
                 height: 1.5px;
             }
+            .rail-top {
+                flex-direction: row;
+                width: 100%;
+            }
             .brand, .rail-footer {
                 display: none;
             }
@@ -357,11 +386,14 @@
                 flex-direction: row;
                 margin-top: 0;
                 gap: 6px;
+                overflow-x: auto;
+                overflow-y: hidden;
             }
             nav button {
+                width: auto;
                 justify-content: center;
                 height: 42px;
-                padding: 0 8px;
+                padding: 0 12px;
             }
             nav button .label {
                 opacity: 1;
@@ -380,7 +412,7 @@
 <body>
 
     <aside id="sidebar">
-        <div>
+        <div class="rail-top">
             <div class="brand">
                 <div class="brand-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#060d1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -391,31 +423,15 @@
                 </div>
                 <div class="brand-meta">
                     <div class="brand-title">
-                        <h1>TRT</h1>
+                        <h1>Trabajo</h1>
                         <span class="live-dot" title="Activo"></span>
                     </div>
-                    <span class="brand-sub">Portal Ejecutivo</span>
+                    <span class="brand-sub">Remoto</span>
                 </div>
             </div>
 
-            <nav>
-                <!-- Copiar y pegar la misma línea para agregar un nuevo botón cambiando el número de página -->
-                <button onclick="mostrarPagina('pagina1', this)" class="active" title="Supervisores En Piso">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                    <span class="label">Supervisores En Piso</span>
-                </button>
-                <button onclick="mostrarPagina('pagina2', this)" title="Indicadores GCE">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                    </svg>
-                    <span class="label">Indicadores GCE</span>
-                </button>
-            </nav>
+            <!-- Los botones se generan automáticamente desde la lista "paginas" en el script -->
+            <nav id="menuNav"></nav>
         </div>
 
         <div class="rail-footer">
@@ -428,17 +444,60 @@
         </div>
     </aside>
 
-    <div class="content-container">
+    <div class="content-container" id="contentContainer">
         <div class="loader-wrapper">
             <div class="spinner"></div>
             <span class="loader-text">Cargando panel...</span>
         </div>
-        <!-- Copiar y pegar la misma línea para agregar el link del nuevo botón cambiando el número de página -->
-        <iframe id="pagina1" src="https://supervisoresenpisoplanning.pages.dev/" class="active"></iframe>
-        <iframe id="pagina2" src="https://gce-group.pages.dev/"></iframe>
+        <!-- Los iframes se generan automáticamente desde la lista "paginas" en el script -->
     </div>
 
     <script>
+        // 1. Librería de íconos disponibles para tus páginas
+        const iconos = {
+            usuarios: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+            pulso: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`,
+            barras: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+            calendario: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+            documento: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+            carpeta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+            reloj: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+            pagina: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>`
+        };
+
+        // 2. AQUÍ AGREGAS TUS NUEVAS PÁGINAS (solo copia una línea y cambia nombre, url e icono)
+        const paginas = [
+            { id: 'pagina2', nombre: 'Normas', url: 'https://normas-del-chat-remoto.pages.dev/', icono: 'documento' },
+            { id: 'pagina1', nombre: 'Supervisores En Piso', url: 'https://supervisoresenpisoplanning.pages.dev/', icono: 'usuarios' }
+            // Ejemplos para cuando agregues más:
+            // { id: 'pagina3', nombre: 'Reportes', url: 'https://tu-link.pages.dev/', icono: 'barras' },
+            // { id: 'pagina4', nombre: 'Planning', url: 'https://tu-link.pages.dev/', icono: 'calendario' },
+            // { id: 'pagina5', nombre: 'Documentos', url: 'https://tu-link.pages.dev/', icono: 'documento' }
+        ];
+
+        function construirPortal() {
+            const nav = document.getElementById('menuNav');
+            const container = document.getElementById('contentContainer');
+
+            paginas.forEach((pagina, index) => {
+                // Botón lateral con ícono automático (si no encuentra el ícono, usa 'pagina')
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = pagina.nombre;
+                if (index === 0) btn.classList.add('active');
+                btn.innerHTML = `${iconos[pagina.icono] || iconos.pagina}<span class="label">${pagina.nombre}</span>`;
+                btn.onclick = () => mostrarPagina(pagina.id, btn);
+                nav.appendChild(btn);
+
+                // Iframe correspondiente
+                const iframe = document.createElement('iframe');
+                iframe.id = pagina.id;
+                iframe.src = pagina.url;
+                if (index === 0) iframe.classList.add('active');
+                container.appendChild(iframe);
+            });
+        }
+
         function mostrarPagina(idPagina, boton) {
             document.querySelectorAll('iframe').forEach(iframe => iframe.classList.remove('active'));
             document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
@@ -462,6 +521,7 @@
             actualizarEstadoPin();
         }
 
+        construirPortal();
         actualizarEstadoPin();
     </script>
 
